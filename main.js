@@ -95,7 +95,14 @@ const popupContent = (p) => {
 let popup = null;
 const showPopup = (f) => {
   if (popup) popup.remove();
-  popup = new maplibregl.Popup({ offset: 14, maxWidth: 'min(400px, calc(100vw - 32px))' })
+  // On phones, always put the popup above the dot. Otherwise MapLibre flips it
+  // to the side while the map is still easing toward the point.
+  const isMobile = window.matchMedia('(max-width: 600px)').matches;
+  popup = new maplibregl.Popup({
+    offset: 14,
+    maxWidth: 'min(400px, calc(100vw - 32px))',
+    ...(isMobile && { anchor: 'bottom' })
+  })
     .setLngLat(f.geometry.coordinates)
     .setDOMContent(popupContent(f.properties))
     .addTo(map);
