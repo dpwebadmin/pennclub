@@ -15,6 +15,11 @@ const attrib = document.querySelector('.maplibregl-ctrl-attrib');
     attrib?.removeAttribute('open');
 
 // ---------- helpers ----------
+// Phones show a smaller slice of the map, so zoom out a step there.
+const MOBILE_ZOOM_OUT = 1;
+const zoom = (z) =>
+  window.matchMedia('(max-width: 600px)').matches ? z - MOBILE_ZOOM_OUT : z;
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 
@@ -65,7 +70,7 @@ const homeCenter = coords.length
       coords.reduce((s, c) => s + c[1], 0) / coords.length
     ]
   : map.getCenter().toArray();
-map.jumpTo({ center: homeCenter, zoom: 13 });
+map.jumpTo({ center: homeCenter, zoom: zoom(13) });
 
 // ---------- map layer (a single dot) ----------
 const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -154,12 +159,12 @@ function update(i) {
 
   if (hasLocation(f)) {
     map.getSource('current').setData({ type: 'FeatureCollection', features: [f] });
-    map.easeTo({ center: f.geometry.coordinates, zoom: 15, duration: 700 });
+    map.easeTo({ center: f.geometry.coordinates, zoom: zoom(15), duration: 700 });
     showPopup(f); // address + title + description live in the tooltip
   } else {
     // edge case: no location -> no dot, centered text popup
     map.getSource('current').setData(EMPTY);
-    map.easeTo({ center: homeCenter, zoom: 13, duration: 700 });
+    map.easeTo({ center: homeCenter, zoom: zoom(13), duration: 700 });
     const note = el('div', 'note');
     note.append(el('div', 'note-title', p.title || ''));
     if (p.description) note.append(el('div', 'note-desc', p.description));
