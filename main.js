@@ -32,6 +32,8 @@ const hasLocation = (f) => {
 
 
 const dateLabel = (p) => {
+  // A hand-written label in the date_label column wins over the generated one
+  if (p.date_label && String(p.date_label).trim()) return String(p.date_label).trim();
   const m = String(p.start_date || '').match(/^(\d{4})(?:-(\d{1,2}))?/);
   if (!m) return '';
   const precision = String(p.date_precision || '').toLowerCase();
