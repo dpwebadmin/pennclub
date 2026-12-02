@@ -102,13 +102,12 @@ const popupContent = (p) => {
 let popup = null;
 const showPopup = (f) => {
   if (popup) popup.remove();
-  // On phones, always put the popup above the dot. Otherwise MapLibre flips it
-  // to the side while the map is still easing toward the point.
-  const isMobile = window.matchMedia('(max-width: 600px)').matches;
+  // Always put the popup above the dot; otherwise MapLibre flips it to
+  // whichever side has room.
   popup = new maplibregl.Popup({
     offset: 14,
     maxWidth: 'min(400px, calc(100vw - 32px))',
-    ...(isMobile && { anchor: 'bottom' })
+    anchor: 'bottom'
   })
     .setLngLat(f.geometry.coordinates)
     .setDOMContent(popupContent(f.properties))
@@ -138,7 +137,7 @@ const prevBtn = document.getElementById('prev');
 // cover (matters most on phones, where the panel takes up more of the screen).
 const timelineEl = document.getElementById('timeline');
 const fitPadding = () => {
-  const covered = window.innerHeight - timelineEl.getBoundingClientRect().top;
+  const covered = map.getContainer().getBoundingClientRect().bottom - timelineEl.getBoundingClientRect().top;
   map.setPadding({ top: 0, left: 0, right: 0, bottom: Math.max(0, covered) });
 };
 fitPadding();
