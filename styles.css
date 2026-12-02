@@ -1,6 +1,7 @@
 :root {
   --dp-red: #aa1e22;
   --dp-white: #ffffff;
+  --footer-h: calc(24px + env(safe-area-inset-bottom, 0px));   /* credit footer */
   --serif: 'ivypresto-text', 'Lora', 'Times', serif;   /* years */
   --georgia: Georgia, 'Times New Roman', serif;          /* addresses + titles */
 }
@@ -16,14 +17,14 @@ html, body {
 
 #map {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--footer-h);
 }
 
 /* ---------- Time slider panel ---------- */
 .timeline {
   position: absolute;
   left: 50%;
-  bottom: calc(24px + env(safe-area-inset-bottom));
+  bottom: calc(24px + var(--footer-h));
   transform: translateX(-50%);
   width: min(560px, calc(100% - 32px));
   box-sizing: border-box;
@@ -93,6 +94,23 @@ html, body {
   color: #777;
 }
 
+.map-credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+  box-sizing: border-box;
+  padding: 0 12px env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
+  background: var(--dp-white);
+  line-height: 24px;
+  z-index: 5;
+  font-family: var(--georgia);
+  font-size: 0.7rem;
+  text-align: left;
+  color: #767676;
+}
+
 .events {
   list-style: none;
   margin: 10px 0 0;
@@ -158,14 +176,14 @@ html, body {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
-  /* Timeline becomes a bottom sheet that sits flush with the screen edge */
+  /* Timeline becomes a bottom sheet that sits flush with the footer */
   .timeline {
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: var(--footer-h);
     transform: none;
     width: 100%;
-    padding: 12px max(16px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
+    padding: 12px max(16px, env(safe-area-inset-left)) 12px max(16px, env(safe-area-inset-right));
     border-radius: 12px 12px 0 0;
   }
 
@@ -195,7 +213,7 @@ html, body {
 
 /* Short landscape phones: tighten the sheet so the map stays visible */
 @media (max-height: 480px) and (orientation: landscape) {
-  .timeline { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .timeline { padding-top: 8px; padding-bottom: 8px; }
   .year { font-size: 1.5rem; }
   .range-labels { display: none; }
 }
